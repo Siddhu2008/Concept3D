@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: gate3d-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gate3d}
+      POSTGRES_USER: ${POSTGRES_USER:-gate3d}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gate3d}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - gate3d-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  gate3d-postgres-data:
