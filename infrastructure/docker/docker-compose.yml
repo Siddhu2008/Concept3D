@@ -1,16 +1,22 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: gate3d-postgres
+    container_name: concept3d-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-gate3d}
-      POSTGRES_USER: ${POSTGRES_USER:-gate3d}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gate3d}
+      POSTGRES_DB: ${POSTGRES_DB:-concept3d}
+      POSTGRES_USER: ${POSTGRES_USER:-concept3d}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-concept3d_local_password}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - gate3d-postgres-data:/var/lib/postgresql/data
+      - concept3d-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-concept3d} -d ${POSTGRES_DB:-concept3d}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 volumes:
-  gate3d-postgres-data:
+  concept3d-postgres-data:
